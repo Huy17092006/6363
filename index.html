@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhà Vườn Sáu Hai Sáu | Khu Nghỉ Dưỡng Xanh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Montserrat:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --neon-green:  #39ff14;
+      --neon-cyan:   #00f5ff;
+      --neon-pink:   #ff2d78;
+      --neon-yellow: #fff01f;
+      --neon-purple: #bf00ff;
+      --dark:        #080c12;
+      --dark2:       #0d1320;
+      --glass:       rgba(255,255,255,0.05);
+      --glass-border:rgba(255,255,255,0.12);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Quicksand', sans-serif;
+      background: var(--dark);
+      color: #e0e0e0;
+      overflow-x: hidden;
+    }
+
+    /* ─── CANVAS PARTICLES ─── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(8,12,18,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: background .3s;
+    }
+
+    .logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+      filter: drop-shadow(0 0 8px var(--neon-cyan));
+    }
+
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a {
+      color: #c0d4c8;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: .92rem;
+      letter-spacing: 1px;
+      transition: color .3s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 2px;
+      background: var(--neon-green);
+      box-shadow: 0 0 8px var(--neon-green);
+      transition: width .3s;
+    }
+    .nav-links a:hover { color: var(--neon-green); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+      color: #080c12 !important;
+      padding: 9px 22px;
+      border-radius: 30px;
+      font-weight: 700;
+      transition: box-shadow .3s, transform .2s !important;
+    }
+    .nav-cta:hover {
+      box-shadow: 0 0 20px var(--neon-green), 0 0 40px var(--neon-cyan);
+      transform: scale(1.05);
+    }
+    .nav-cta::after { display: none; }
+
+    /* ─── HERO ─── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 120px 6% 80px;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 7px 20px;
+      border: 1px solid var(--neon-cyan);
+      border-radius: 30px;
+      color: var(--neon-cyan);
+      font-size: .82rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+      animation: pulse-border 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-border {
+      0%,100% { box-shadow: 0 0 6px var(--neon-cyan); }
+      50%      { box-shadow: 0 0 22px var(--neon-cyan), 0 0 40px rgba(0,245,255,.3); }
+    }
+
+    .hero-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.8rem, 8vw, 7rem);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero-title .line1 {
+      display: block;
+      background: linear-gradient(90deg, var(--neon-green) 0%, var(--neon-cyan) 60%, var(--neon-purple) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 18px rgba(57,255,20,.6));
+      animation: shimmer 4s linear infinite;
+      background-size: 200% auto;
+    }
+
+    @keyframes shimmer {
+      0%   { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .hero-title .line2 {
+      display: block;
+      color: #fff;
+      font-size: 55%;
+      letter-spacing: 6px;
+      margin-top: 8px;
+      opacity: .85;
+    }
+
+    .hero-sub {
+      max-width: 620px;
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: #99b8a8;
+      margin-bottom: 44px;
+    }
+
+    .hero-btns { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+
+    .btn-neon {
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 1px;
+      transition: transform .2s, box-shadow .3s;
+      display: inline-block;
+    }
+
+    .btn-neon.primary {
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+      color: #060a0f;
+      box-shadow: 0 0 18px var(--neon-green);
+    }
+    .btn-neon.primary:hover {
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 30px var(--neon-green), 0 0 60px rgba(57,255,20,.4);
+    }
+
+    .btn-neon.outline {
+      border: 2px solid var(--neon-pink);
+      color: var(--neon-pink);
+      background: transparent;
+      box-shadow: 0 0 10px rgba(255,45,120,.35);
+    }
+    .btn-neon.outline:hover {
+      background: rgba(255,45,120,.1);
+      transform: translateY(-3px) scale(1.04);
+      box-shadow: 0 0 24px var(--neon-pink);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      animation: bounce 2s ease-in-out infinite;
+      color: var(--neon-cyan);
+      font-size: .75rem;
+      letter-spacing: 2px;
+    }
+
+    .scroll-indicator svg { width: 28px; height: 28px; }
+
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ─── SECTION SHARED ─── */
+    section { position: relative; z-index: 1; }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 70px;
+    }
+
+    .section-tag {
+      font-size: .78rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--neon-cyan);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .section-title span {
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .divider {
+      width: 70px; height: 3px;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      border-radius: 10px;
+      margin: 18px auto 0;
+      box-shadow: 0 0 12px var(--neon-green);
+    }
+
+    /* ─── STATS BAR ─── */
+    #stats {
+      padding: 60px 6%;
+      background: var(--dark2);
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 30px;
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .stat-item {}
+
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.6rem;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px var(--neon-green));
+      display: block;
+    }
+
+    .stat-label {
+      font-size: .88rem;
+      color: #7a9688;
+      margin-top: 6px;
+      letter-spacing: 1px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services {
+      padding: 110px 6%;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .service-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 20px;
+      padding: 44px 32px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s, box-shadow .35s, border-color .35s;
+      cursor: default;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, rgba(57,255,20,.08) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      border-color: var(--card-color, var(--neon-green));
+      box-shadow: 0 0 30px -5px var(--card-color, var(--neon-green));
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      font-size: 3.2rem;
+      margin-bottom: 20px;
+      display: block;
+      filter: drop-shadow(0 0 10px var(--card-color, var(--neon-cyan)));
+      animation: float 3.5s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-8px); }
+    }
+
+    .service-card:nth-child(2) .service-icon { animation-delay: .5s; }
+    .service-card:nth-child(3) .service-icon { animation-delay: 1s; }
+    .service-card:nth-child(4) .service-icon { animation-delay: 1.5s; }
+    .service-card:nth-child(5) .service-icon { animation-delay: 2s; }
+
+    .service-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      font-size: .92rem;
+      color: #7a9688;
+      line-height: 1.7;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      border: 1px solid var(--card-color, var(--neon-green));
+      color: var(--card-color, var(--neon-green));
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      padding: 110px 6%;
+      background: var(--dark2);
+    }
+
+    .gallery-marquee-wrap {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .gallery-track {
+      display: flex;
+      gap: 22px;
+      animation: marquee 22s linear infinite;
+      width: max-content;
+    }
+
+    .gallery-track:hover { animation-play-state: paused; }
+
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    .gallery-item {
+      width: 280px;
+      height: 190px;
+      border-radius: 16px;
+      border: 1px solid var(--glass-border);
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .gallery-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .gallery-placeholder span.lbl {
+      font-size: .8rem;
+      color: #ccc;
+      letter-spacing: 1px;
+    }
+
+    /* ─── BOOKING / CONTACT ─── */
+    #contact {
+      padding: 110px 6%;
+    }
+
+    .contact-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .zalo-card {
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      padding: 54px 42px;
+      margin-top: 50px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .zalo-card::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan), var(--neon-purple), var(--neon-pink));
+      z-index: -1;
+      animation: border-spin 4s linear infinite;
+      background-size: 300% 300%;
+    }
+
+    @keyframes border-spin {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .zalo-icon {
+      font-size: 3.8rem;
+      margin-bottom: 16px;
+      display: block;
+      filter: drop-shadow(0 0 14px var(--neon-cyan));
+    }
+
+    .zalo-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 10px var(--neon-green));
+      letter-spacing: 4px;
+      margin: 12px 0;
+      display: block;
+    }
+
+    .zalo-note {
+      color: #7a9688;
+      font-size: .95rem;
+      margin-bottom: 32px;
+    }
+
+    .btn-zalo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 44px;
+      border-radius: 50px;
+      background: linear-gradient(135deg, #0084ff, #00c6ff);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 0 22px rgba(0,132,255,.5);
+      transition: transform .2s, box-shadow .3s;
+      letter-spacing: 1px;
+    }
+    .btn-zalo:hover {
+      transform: translateY(-4px) scale(1.04);
+      box-shadow: 0 0 40px rgba(0,198,255,.7);
+    }
+
+    /* ─── FEATURES STRIP ─── */
+    #features {
+      padding: 80px 6%;
+      background: linear-gradient(135deg, rgba(57,255,20,.04), rgba(0,245,255,.04));
+      border-top: 1px solid var(--glass-border);
+      border-bottom: 1px solid var(--glass-border);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 20px;
+      border-radius: 14px;
+      background: var(--glass);
+      border: 1px solid var(--glass-border);
+      transition: transform .3s, border-color .3s;
+    }
+
+    .feature-item:hover {
+      transform: scale(1.04);
+      border-color: var(--neon-cyan);
+    }
+
+    .feature-icon { font-size: 1.8rem; flex-shrink: 0; }
+
+    .feature-text strong {
+      display: block;
+      font-size: .92rem;
+      color: #dff5ea;
+      margin-bottom: 3px;
+    }
+
+    .feature-text span {
+      font-size: .78rem;
+      color: #6a8878;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark2);
+      border-top: 1px solid var(--glass-border);
+      padding: 50px 6% 30px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, var(--neon-green), var(--neon-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 0 8px var(--neon-cyan));
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .footer-tagline {
+      color: #4a6858;
+      font-size: .88rem;
+      margin-bottom: 28px;
+      letter-spacing: 1px;
+    }
+
+    .footer-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--glass-border);
+      margin: 24px 0;
+    }
+
+    .footer-copy {
+      font-size: .8rem;
+      color: #3a5248;
+    }
+
+    /* ─── REVEAL ANIMATION ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── CURSOR GLOW ─── */
+    .cursor-glow {
+      position: fixed;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(57,255,20,.06) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%,-50%);
+      transition: left .12s ease, top .12s ease;
+    }
+
+    /* ─── SCROLLBAR ─── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--neon-green); border-radius: 6px; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hero-btns { flex-direction: column; align-items: center; }
+      .zalo-card { padding: 36px 22px; }
+      .zalo-number { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Cursor glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Particle canvas -->
+<canvas id="particles"></canvas>
+
+<!-- ─── NAV ─── -->
+<nav>
+  <span class="logo">NHÀ VƯỜN 626</span>
+  <ul class="nav-links">
+    <li><a href="#services">Dịch Vụ</a></li>
+    <li><a href="#gallery">Không Gian</a></li>
+    <li><a href="#features">Tiện Ích</a></li>
+    <li><a href="#contact" class="nav-cta">Đặt Chỗ</a></li>
+  </ul>
+</nav>
+
+<!-- ─── HERO ─── -->
+<section id="hero">
+  <div class="hero-badge">✦ Khu Nghỉ Dưỡng Xanh ✦</div>
+  <h1 class="hero-title">
+    <span class="line1">NHÀ VƯỜN<br>SÁU HAI SÁU</span>
+    <span class="line2">— Resort Xanh Thiên Nhiên —</span>
+  </h1>
+  <p class="hero-sub">
+    Không gian nghỉ dưỡng giữa lòng thiên nhiên. Tận hưởng bữa ăn ngon, lửa trại rực rỡ,
+    hồ bơi mát lạnh và những hoạt động teambuilding đầy năng lượng.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-neon primary">🌿 Đặt Lịch Ngay</a>
+    <a href="#services" class="btn-neon outline">✦ Khám Phá Dịch Vụ</a>
+  </div>
+  <div class="scroll-indicator">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    <span>Cuộn xuống</span>
+  </div>
+</section>
+
+<!-- ─── STATS ─── -->
+<section id="stats">
+  <div class="stats-grid">
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="500">0</span>
+      <div class="stat-label">Khách Hài Lòng</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="5">0</span>
+      <div class="stat-label">Dịch Vụ Đa Dạng</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="10">0</span>
+      <div class="stat-label">Hecta Cây Xanh</div>
+    </div>
+    <div class="stat-item reveal">
+      <span class="stat-num" data-target="24">0</span>
+      <div class="stat-label">Giờ Hỗ Trợ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Trải Nghiệm</span>
+    <h2 class="section-title">Dịch Vụ <span>Nổi Bật</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card reveal" style="--card-color: #39ff14;">
+      <span class="service-icon">🍽️</span>
+      <div class="service-title">Ăn Uống</div>
+      <p class="service-desc">
+        Thực đơn phong phú với đặc sản vườn nhà, được chế biến tươi ngon.
+        Không gian ẩm thực trong lành giữa thiên nhiên xanh mát.
+      </p>
+      <span class="service-tag">Ẩm Thực Vườn</span>
+    </div>
+
+    <div class="service-card reveal" style="--card-color: #ff6b35;">
+      <span class="service-icon">🔥</span>
+      <div class="service-title">Đốt Lửa Trại</div>
+      <p class="service-desc">
+        Đêm lửa trại ấm áp, sum vầy bên ánh lửa bập bùng. Cùng nhau ca hát,
+        chia sẻ và tạo nên những kỷ niệm không thể quên.
+      </p>
+      <span class="service-tag" style="border-color:#ff6b35;color:#ff6b35;">Lửa Trại</span>
+    </div>
+
+    <div class="service-card reveal" style="--card-color: #00f5ff;">
+      <span class="service-icon">🏡</span>
+      <div class="service-title">Khu Nghỉ Dưỡng</div>
+      <p class="service-desc">
+        Phòng nghỉ thoáng đãng, thiết kế hoà quyện cùng thiên nhiên.
+        Giấc ngủ trọn vẹn bên tiếng gió và hương thơm của vườn cây.
+      </p>
+      <span class="service-tag" style="border-color:#00f5ff;color:#00f5ff;">Nghỉ Dưỡng</span>
+    </div>
+
+    <div class="service-card reveal" style="--card-color: #0084ff;">
+      <span class="service-icon">🏊</span>
+      <div class="service-title">Hồ Bơi</div>
+      <p class="service-desc">
+        Hồ bơi trong xanh mát lạnh giữa không gian xanh tươi. Thư giãn,
+        vẫy vùng và tận hưởng làn nước sạch tự nhiên tuyệt vời.
+      </p>
+      <span class="service-tag" style="border-color:#0084ff;color:#0084ff;">Bơi Lội</span>
+    </div>
+
+    <div class="service-card reveal" style="--card-color: #bf00ff;">
+      <span class="service-icon">🏆</span>
+      <div class="service-title">Teambuilding</div>
+      <p class="service-desc">
+        Các hoạt động gắn kết đội nhóm đầy sáng tạo. Trò chơi ngoài trời,
+        thử thách tập thể giúp tăng cường tinh thần đồng đội.
+      </p>
+      <span class="service-tag" style="border-color:#bf00ff;color:#bf00ff;">Đội Nhóm</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ─── GALLERY MARQUEE ─── -->
+<section id="gallery">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Không Gian</span>
+    <h2 class="section-title">Khung Cảnh <span>Thiên Nhiên</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="gallery-marquee-wrap">
+    <div class="gallery-track" id="galleryTrack">
+      <!-- Cards duplicated for seamless loop -->
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0d2b1a,#1a4f2e)">🌿<span class="lbl">Vườn Xanh</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🔥<span class="lbl">Lửa Trại</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2540,#163b5f)">🏊<span class="lbl">Hồ Bơi</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1e0a2e,#3d1060)">🏡<span class="lbl">Nghỉ Dưỡng</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e1a0a,#5c3710)">🍽️<span class="lbl">Ẩm Thực</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2e1e,#1a5c3c)">🏆<span class="lbl">Teambuilding</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e0a0a,#5c1a1a)">🌅<span class="lbl">Hoàng Hôn</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a1a2e,#1a3a5c)">🌙<span class="lbl">Đêm Sao</span></div></div>
+      <!-- Duplicate -->
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0d2b1a,#1a4f2e)">🌿<span class="lbl">Vườn Xanh</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🔥<span class="lbl">Lửa Trại</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2540,#163b5f)">🏊<span class="lbl">Hồ Bơi</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1e0a2e,#3d1060)">🏡<span class="lbl">Nghỉ Dưỡng</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e1a0a,#5c3710)">🍽️<span class="lbl">Ẩm Thực</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2e1e,#1a5c3c)">🏆<span class="lbl">Teambuilding</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e0a0a,#5c1a1a)">🌅<span class="lbl">Hoàng Hôn</span></div></div>
+      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a1a2e,#1a3a5c)">🌙<span class="lbl">Đêm Sao</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FEATURES ─── -->
+<section id="features">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Cam Kết</span>
+    <h2 class="section-title">Tại Sao Chọn <span>Chúng Tôi</span></h2>
+    <div class="divider"></div>
+  </div>
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <span class="feature-icon">🌱</span>
+      <div class="feature-text">
+        <strong>Không Gian Xanh</strong>
+        <span>Thiên nhiên trong lành</span>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">🔒</span>
+      <div class="feature-text">
+        <strong>An Toàn & Sạch Sẽ</strong>
+        <span>Tiêu chuẩn vệ sinh cao</span>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">💎</span>
+      <div class="feature-text">
+        <strong>Giá Hợp Lý</strong>
+        <span>Trải nghiệm đỉnh cao</span>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">📍</span>
+      <div class="feature-text">
+        <strong>Vị Trí Thuận Lợi</strong>
+        <span>Dễ dàng tìm đến</span>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">👨‍👩‍👧‍👦</span>
+      <div class="feature-text">
+        <strong>Phù Hợp Gia Đình</strong>
+        <span>Mọi lứa tuổi</span>
+      </div>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">⭐</span>
+      <div class="feature-text">
+        <strong>Đội Ngũ Nhiệt Tình</strong>
+        <span>Phục vụ tận tâm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CONTACT ─── -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="section-header reveal">
+      <span class="section-tag">✦ Liên Hệ</span>
+      <h2 class="section-title">Đặt Lịch <span>Ngay Hôm Nay</span></h2>
+      <div class="divider"></div>
+    </div>
+    <p class="reveal" style="color:#7a9688;margin-top:20px;line-height:1.8;">
+      Liên hệ ngay qua Zalo để được tư vấn và đặt chỗ nhanh chóng.<br>
+      Chúng tôi sẵn sàng hỗ trợ bạn 24/7.
+    </p>
+
+    <div class="zalo-card reveal">
+      <span class="zalo-icon">💬</span>
+      <div style="color:#aacfbd;font-size:1rem;margin-bottom:8px;letter-spacing:1px;">LIÊN HỆ ZALO</div>
+      <span class="zalo-number">0975 795 588</span>
+      <p class="zalo-note">Nhắn tin để được hỗ trợ & tư vấn miễn phí</p>
+      <a href="https://zalo.me/0975795588" class="btn-zalo" target="_blank" rel="noopener">
+        <svg width="22" height="22" viewBox="0 0 40 40" fill="none">
+          <rect width="40" height="40" rx="10" fill="#fff"/>
+          <text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" font-size="18" font-weight="900" fill="#0068ff" font-family="Arial">Z</text>
+        </svg>
+        Nhắn Tin Zalo
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <span class="footer-logo">NHÀ VƯỜN SÁU HAI SÁU</span>
+  <p class="footer-tagline">Nơi Thiên Nhiên Gặp Gỡ Niềm Vui</p>
+  <div style="display:flex;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:20px;">
+    <a href="#services" style="color:#4a6858;text-decoration:none;font-size:.85rem;">Dịch Vụ</a>
+    <a href="#gallery" style="color:#4a6858;text-decoration:none;font-size:.85rem;">Không Gian</a>
+    <a href="#features" style="color:#4a6858;text-decoration:none;font-size:.85rem;">Tiện Ích</a>
+    <a href="#contact" style="color:#4a6858;text-decoration:none;font-size:.85rem;">Liên Hệ</a>
+  </div>
+  <div class="footer-divider"></div>
+  <p class="footer-copy">© 2025 Nhà Vườn Sáu Hai Sáu · Zalo: 0975 795 588 · Mọi quyền được bảo lưu.</p>
+</footer>
+
+<script>
+  /* ─── PARTICLES ─── */
+  const canvas = document.getElementById('particles');
+  const ctx = canvas.getContext('2d');
+  let W, H, pts = [];
+
+  function resize() {
+    W = canvas.width  = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+
+  const COLORS = ['#39ff14','#00f5ff','#bf00ff','#ff2d78','#fff01f'];
+
+  function initPts() {
+    pts = [];
+    const count = Math.min(Math.floor(W * H / 14000), 80);
+    for (let i = 0; i < count; i++) {
+      pts.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: Math.random() * 1.6 + 0.4,
+        vx: (Math.random() - .5) * .4,
+        vy: (Math.random() - .5) * .4,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        alpha: Math.random() * .5 + .2,
+      });
+    }
+  }
+
+  function drawPts() {
+    ctx.clearRect(0, 0, W, H);
+    for (let i = 0; i < pts.length; i++) {
+      const p = pts[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < 0) p.x = W; if (p.x > W) p.x = 0;
+      if (p.y < 0) p.y = H; if (p.y > H) p.y = 0;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = p.alpha;
+      ctx.fill();
+
+      // lines
+      for (let j = i + 1; j < pts.length; j++) {
+        const q = pts[j];
+        const dx = p.x - q.x, dy = p.y - q.y;
+        const dist = Math.sqrt(dx*dx + dy*dy);
+        if (dist < 130) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = p.color;
+          ctx.globalAlpha = (1 - dist / 130) * .18;
+          ctx.lineWidth = .7;
+          ctx.stroke();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(drawPts);
+  }
+
+  window.addEventListener('resize', () => { resize(); initPts(); });
+  resize(); initPts(); drawPts();
+
+  /* ─── CURSOR GLOW ─── */
+  const glow = document.getElementById('cursorGlow');
+  document.addEventListener('mousemove', e => {
+    glow.style.left = e.clientX + 'px';
+    glow.style.top  = e.clientY + 'px';
+  });
+
+  /* ─── REVEAL ON SCROLL ─── */
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(el => observer.observe(el));
+
+  /* ─── COUNT UP ANIMATION ─── */
+  const statNums = document.querySelectorAll('.stat-num[data-target]');
+  const countObserver = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = +el.dataset.target;
+      let current = 0;
+      const step = Math.ceil(target / 60);
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = current + (target >= 100 ? '+' : target === 24 ? '/7' : '');
+        if (current >= target) clearInterval(timer);
+      }, 25);
+      countObserver.unobserve(el);
+    });
+  }, { threshold: .5 });
+  statNums.forEach(el => countObserver.observe(el));
+
+  /* ─── NAV SCROLL EFFECT ─── */
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 50
+      ? 'rgba(8,12,18,0.95)'
+      : 'rgba(8,12,18,0.75)';
+  });
+</script>
+</body>
+</html>
