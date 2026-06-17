@@ -417,13 +417,34 @@
     }
 
     .gallery-item {
-      width: 280px;
-      height: 190px;
+      width: 320px;
+      height: 210px;
       border-radius: 16px;
       border: 1px solid var(--glass-border);
       overflow: hidden;
       flex-shrink: 0;
       position: relative;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img { transform: scale(1.06); }
+
+    .gallery-item .img-label {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 22px 14px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,.75), transparent);
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
     }
 
     .gallery-placeholder {
@@ -442,6 +463,129 @@
       color: #ccc;
       letter-spacing: 1px;
     }
+
+    /* ─── PHOTO GRID ─── */
+    #photos {
+      padding: 110px 6%;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 18px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid var(--glass-border);
+      cursor: zoom-in;
+      transition: transform .35s, box-shadow .35s;
+    }
+
+    .photo-card:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 30px rgba(57,255,20,.2);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      min-height: 260px;
+      max-height: 380px;
+    }
+
+    .photo-card.wide { grid-column: span 2; }
+    .photo-card.wide img { max-height: 420px; min-height: 320px; }
+
+    .photo-caption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 32px 22px 18px;
+      background: linear-gradient(to top, rgba(0,0,0,.8) 0%, transparent 100%);
+      color: #fff;
+    }
+
+    .photo-caption strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .photo-caption span {
+      font-size: .82rem;
+      color: #a0c8b0;
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 14px; right: 14px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* ─── LIGHTBOX ─── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0,0,0,.9);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 88vh;
+      object-fit: contain;
+      border-radius: 12px;
+      box-shadow: 0 0 50px rgba(57,255,20,.25);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px; right: 28px;
+      font-size: 2.2rem;
+      color: #fff;
+      cursor: pointer;
+      line-height: 1;
+      opacity: .7;
+      transition: opacity .2s;
+    }
+    .lightbox-close:hover { opacity: 1; }
+
+    /* ─── SERVICE CARD PHOTO ─── */
+    .service-photo {
+      width: calc(100% + 64px);
+      margin: -44px -32px 24px;
+      height: 180px;
+      overflow: hidden;
+      border-radius: 20px 20px 0 0;
+    }
+
+    .service-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s;
+    }
+
+    .service-card:hover .service-photo img { transform: scale(1.07); }
 
     /* ─── BOOKING / CONTACT ─── */
     #contact {
@@ -666,6 +810,7 @@
   <ul class="nav-links">
     <li><a href="#services">Dịch Vụ</a></li>
     <li><a href="#gallery">Không Gian</a></li>
+    <li><a href="#photos">Hình Ảnh</a></li>
     <li><a href="#features">Tiện Ích</a></li>
     <li><a href="#contact" class="nav-cta">Đặt Chỗ</a></li>
   </ul>
@@ -727,6 +872,9 @@
   <div class="services-grid">
 
     <div class="service-card reveal" style="--card-color: #39ff14;">
+      <div class="service-photo">
+        <img src="images/restaurant-night.jpg" alt="Không gian ăn uống buổi tối" loading="lazy" />
+      </div>
       <span class="service-icon">🍽️</span>
       <div class="service-title">Ăn Uống</div>
       <p class="service-desc">
@@ -737,6 +885,9 @@
     </div>
 
     <div class="service-card reveal" style="--card-color: #ff6b35;">
+      <div class="service-photo" style="background:#1a1a2e;display:flex;align-items:center;justify-content:center;font-size:5rem;">
+        🔥
+      </div>
       <span class="service-icon">🔥</span>
       <div class="service-title">Đốt Lửa Trại</div>
       <p class="service-desc">
@@ -747,6 +898,9 @@
     </div>
 
     <div class="service-card reveal" style="--card-color: #00f5ff;">
+      <div class="service-photo">
+        <img src="images/restaurant-day.jpg" alt="Khu nhà hàng" loading="lazy" />
+      </div>
       <span class="service-icon">🏡</span>
       <div class="service-title">Khu Nghỉ Dưỡng</div>
       <p class="service-desc">
@@ -757,6 +911,9 @@
     </div>
 
     <div class="service-card reveal" style="--card-color: #0084ff;">
+      <div class="service-photo">
+        <img src="images/pool.jpg" alt="Hồ bơi" loading="lazy" />
+      </div>
       <span class="service-icon">🏊</span>
       <div class="service-title">Hồ Bơi</div>
       <p class="service-desc">
@@ -767,6 +924,9 @@
     </div>
 
     <div class="service-card reveal" style="--card-color: #bf00ff;">
+      <div class="service-photo">
+        <img src="images/teambuilding.jpg" alt="Teambuilding" loading="lazy" />
+      </div>
       <span class="service-icon">🏆</span>
       <div class="service-title">Teambuilding</div>
       <p class="service-desc">
@@ -789,27 +949,79 @@
 
   <div class="gallery-marquee-wrap">
     <div class="gallery-track" id="galleryTrack">
-      <!-- Cards duplicated for seamless loop -->
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0d2b1a,#1a4f2e)">🌿<span class="lbl">Vườn Xanh</span></div></div>
+      <div class="gallery-item"><img src="images/restaurant-night.jpg" alt="Nhà hàng buổi tối" loading="lazy" /><span class="img-label">🍽️ Ăn Uống Buổi Tối</span></div>
+      <div class="gallery-item"><img src="images/pool.jpg" alt="Hồ bơi" loading="lazy" /><span class="img-label">🏊 Hồ Bơi Xanh Mát</span></div>
+      <div class="gallery-item"><img src="images/teambuilding.jpg" alt="Teambuilding" loading="lazy" /><span class="img-label">🏆 Teambuilding</span></div>
+      <div class="gallery-item"><img src="images/restaurant-day.jpg" alt="Nhà hàng ban ngày" loading="lazy" /><span class="img-label">🏡 Khu Nhà Hàng</span></div>
       <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🔥<span class="lbl">Lửa Trại</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2540,#163b5f)">🏊<span class="lbl">Hồ Bơi</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1e0a2e,#3d1060)">🏡<span class="lbl">Nghỉ Dưỡng</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e1a0a,#5c3710)">🍽️<span class="lbl">Ẩm Thực</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2e1e,#1a5c3c)">🏆<span class="lbl">Teambuilding</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e0a0a,#5c1a1a)">🌅<span class="lbl">Hoàng Hôn</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a1a2e,#1a3a5c)">🌙<span class="lbl">Đêm Sao</span></div></div>
-      <!-- Duplicate -->
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0d2b1a,#1a4f2e)">🌿<span class="lbl">Vườn Xanh</span></div></div>
+      <div class="gallery-item"><img src="images/restaurant-night.jpg" alt="Nhà hàng" loading="lazy" /><span class="img-label">✨ Không Gian Đêm</span></div>
+      <div class="gallery-item"><img src="images/pool.jpg" alt="Hồ bơi" loading="lazy" /><span class="img-label">🌿 Vườn & Hồ Bơi</span></div>
+      <div class="gallery-item"><img src="images/teambuilding.jpg" alt="Sân cỏ" loading="lazy" /><span class="img-label">🌱 Sân Cỏ Rộng Lớn</span></div>
+      <!-- Duplicate for seamless loop -->
+      <div class="gallery-item"><img src="images/restaurant-night.jpg" alt="Nhà hàng buổi tối" loading="lazy" /><span class="img-label">🍽️ Ăn Uống Buổi Tối</span></div>
+      <div class="gallery-item"><img src="images/pool.jpg" alt="Hồ bơi" loading="lazy" /><span class="img-label">🏊 Hồ Bơi Xanh Mát</span></div>
+      <div class="gallery-item"><img src="images/teambuilding.jpg" alt="Teambuilding" loading="lazy" /><span class="img-label">🏆 Teambuilding</span></div>
+      <div class="gallery-item"><img src="images/restaurant-day.jpg" alt="Nhà hàng ban ngày" loading="lazy" /><span class="img-label">🏡 Khu Nhà Hàng</span></div>
       <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">🔥<span class="lbl">Lửa Trại</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2540,#163b5f)">🏊<span class="lbl">Hồ Bơi</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#1e0a2e,#3d1060)">🏡<span class="lbl">Nghỉ Dưỡng</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e1a0a,#5c3710)">🍽️<span class="lbl">Ẩm Thực</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a2e1e,#1a5c3c)">🏆<span class="lbl">Teambuilding</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#2e0a0a,#5c1a1a)">🌅<span class="lbl">Hoàng Hôn</span></div></div>
-      <div class="gallery-item"><div class="gallery-placeholder" style="background:linear-gradient(135deg,#0a1a2e,#1a3a5c)">🌙<span class="lbl">Đêm Sao</span></div></div>
+      <div class="gallery-item"><img src="images/restaurant-night.jpg" alt="Nhà hàng" loading="lazy" /><span class="img-label">✨ Không Gian Đêm</span></div>
+      <div class="gallery-item"><img src="images/pool.jpg" alt="Hồ bơi" loading="lazy" /><span class="img-label">🌿 Vườn & Hồ Bơi</span></div>
+      <div class="gallery-item"><img src="images/teambuilding.jpg" alt="Sân cỏ" loading="lazy" /><span class="img-label">🌱 Sân Cỏ Rộng Lớn</span></div>
     </div>
   </div>
 </section>
+
+<!-- ─── PHOTO GRID ─── -->
+<section id="photos">
+  <div class="section-header reveal">
+    <span class="section-tag">✦ Hình Ảnh Thực Tế</span>
+    <h2 class="section-title">Nhìn Vào <span>Không Gian Của Chúng Tôi</span></h2>
+    <div class="divider"></div>
+  </div>
+
+  <div class="photo-grid">
+    <div class="photo-card reveal" onclick="openLight('images/restaurant-night.jpg')">
+      <img src="images/restaurant-night.jpg" alt="Nhà hàng buổi tối" loading="lazy" />
+      <span class="photo-badge" style="background:rgba(255,107,53,.25);border:1px solid #ff6b35;color:#ff6b35;">✦ Thực Tế</span>
+      <div class="photo-caption">
+        <strong>Không Gian Ăn Uống Buổi Tối</strong>
+        <span>Ánh đèn ấm áp, không gian tre nứa độc đáo</span>
+      </div>
+    </div>
+
+    <div class="photo-card reveal" onclick="openLight('images/restaurant-day.jpg')">
+      <img src="images/restaurant-day.jpg" alt="Nhà hàng ban ngày" loading="lazy" />
+      <span class="photo-badge" style="background:rgba(0,245,255,.15);border:1px solid #00f5ff;color:#00f5ff;">✦ Thực Tế</span>
+      <div class="photo-caption">
+        <strong>Khu Nhà Hàng Ban Ngày</strong>
+        <span>Sức chứa lớn, phù hợp tiệc đoàn & hội nhóm</span>
+      </div>
+    </div>
+
+    <div class="photo-card reveal" onclick="openLight('images/pool.jpg')">
+      <img src="images/pool.jpg" alt="Hồ bơi" loading="lazy" />
+      <span class="photo-badge" style="background:rgba(0,132,255,.2);border:1px solid #0084ff;color:#0084ff;">✦ Thực Tế</span>
+      <div class="photo-caption">
+        <strong>Hồ Bơi & Vườn Cây</strong>
+        <span>Hồ bơi trong xanh bên cạnh vườn cây nhiệt đới</span>
+      </div>
+    </div>
+
+    <div class="photo-card reveal" onclick="openLight('images/teambuilding.jpg')">
+      <img src="images/teambuilding.jpg" alt="Teambuilding" loading="lazy" />
+      <span class="photo-badge" style="background:rgba(191,0,255,.2);border:1px solid #bf00ff;color:#bf00ff;">✦ Thực Tế</span>
+      <div class="photo-caption">
+        <strong>Sân Teambuilding Ngoài Trời</strong>
+        <span>Sân cỏ rộng lớn tổ chức hoạt động đội nhóm</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLight()">
+  <span class="lightbox-close">✕</span>
+  <img src="" alt="preview" id="lightboxImg" />
+</div>
 
 <!-- ─── FEATURES ─── -->
 <section id="features">
@@ -1017,6 +1229,18 @@
       ? 'rgba(8,12,18,0.95)'
       : 'rgba(8,12,18,0.75)';
   });
+
+  /* ─── LIGHTBOX ─── */
+  function openLight(src) {
+    document.getElementById('lightboxImg').src = src;
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLight() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLight(); });
 </script>
 </body>
 </html>
